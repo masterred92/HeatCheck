@@ -24,6 +24,7 @@ Nothing is guessed: damage and healing come from Blizzard's own meter after the 
 - Pyroblast and Ignite share and Pyro average after every fight
 - Best Pyro average of the session, with its own sound
 - Fight and session counts that survive a reload
+- Finds its own spell IDs on the first proc (by name and behaviour) and remembers them, nothing to set up
 - Idle fade, compact strip, click-through and a right-click quick menu
 - Blizzard sounds and textures only, no libraries to install
 
@@ -34,5 +35,6 @@ Nothing is guessed: damage and healing come from Blizzard's own meter after the 
 - `/heat sound every|spend|record|off`, `/heat soundfile theme|<name>`
 - `/heat fade`, `compact`, `clickthrough`, `menu` (right-click the box for the same menu)
 - `/heat meter`: what the damage meter shows for your last fight
-- `/heat learn`, `learn show`, `learn clear`: records spell IDs, buffs and meter lines for checking in game
+- `/heat relearn`: forget the spell IDs the addon learned by itself (it finds them again on the next proc)
+- `/heat learn`, `learn show`, `learn clear`: learn mode, records spell IDs, buffs and meter lines
 - `/heat theme`, `debug`, `report`, `reset` (clears the session)

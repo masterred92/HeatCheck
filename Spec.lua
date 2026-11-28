@@ -3,7 +3,8 @@
 -- Forever's talent (official Mage deep dive; wowforeverbuilder, client text): non-periodic crits with Fireball,
 -- Frostfire Bolt, Fire Blast and Scorch each cut your next Pyroblast's cast time by 25%, stacking 3 times (1.5 sec at
 -- 3 stacks); the stacks last 20 seconds. Client data (wago.tools db2, build 1.60.1.71037): Heating Up talent 400624,
--- the stacking buff 400625 (percent cast-time modifier). Pyroblast ranks 11366, 12505, 12522-12526, 18809; Ignite 11119.
+-- the stacking buff 400625 (3 stacks, 20 sec, -25% cast time each). Pyroblast ranks 11366, 12505, 12522-12526, 18809;
+-- Ignite 11119 (talent), 412538 (periodic) and 412545 (damage).
 --
 -- What it counts: stacks gained, Pyroblasts cast at 3 stacks ("hot"), at 1-2 ("warm") and with none ("cold"),
 -- stacks wasted when they run out or a crit lands while you already sit at 3, then Pyroblast and Ignite share.
@@ -23,12 +24,12 @@ S.BUILDERS = { 133, 143, 145, 3140, 8400, 8401, 8402, 10148, 10149, 10150, 10151
   401502, 1237312, 1237313, -- Frostfire Bolt
   2948, 8444, 8445, 8446, 10205, 10206, 10207, -- Scorch
   2136, 2137, 2138, 8412, 8413, 10197, 10199, 400616, 400618, 400619, 400620, 400621, 400622, 400623 } -- Fire Blast
-S.proc = { auras = { 400625 }, max = 3, seconds = 20, consumeAll = true }
+S.proc = { auras = { 400625 }, auraNames = { ["Heating Up"] = true }, max = 3, seconds = 20, consumeAll = true }
 S.speedMode = "speed"
 S.counters = { "pyros", "hot", "warm", "cold", "builders" }
 S.meter = { type = "damage", main = "pyro", avgOf = "pyros", mainName = L["Pyroblast"],
   groups = { { key = "pyro", label = L["Pyroblast"], ids = S.PYRO },
-             { key = "ignite", label = L["Ignite"], ids = { 12654, 11119, 412538, 412545, 1234540 }, show = true } } }
+             { key = "ignite", label = L["Ignite"], ids = { 412545, 412538, 1234540 }, show = true } } }
 S.text = { up = L["HEATING UP!"], spent = L["HOT PYRO!"], wasted = L["HEAT LOST"], waiting = L["Waiting for Heating Up..."],
   gainedL = L["stacks"], spentL = L["Pyros"], classOnly = L["this box only shows on a Mage."],
   noLine = L["No Pyroblast meter line: counting procs only."] }
@@ -41,6 +42,9 @@ local PYRO, BUILD = {}, {}
 for _, id in ipairs(S.PYRO) do PYRO[id] = true end
 for _, id in ipairs(S.BUILDERS) do BUILD[id] = true end
 S.known = PYRO
+-- A Pyroblast or builder by ID, or by name for a rank the list lacks.
+local function isPyro(E, id) return PYRO[id] or E.Like(id, 11366) end
+local function isBuilder(E, id) return BUILD[id] or E.Like(id, 133) or E.Like(id, 2948) or E.Like(id, 2136) or E.Like(id, 401502) end
 local pending = {} -- castGUID -> stacks the Pyroblast was started with
 
 -- Stacks a Pyroblast was cast with: from the buff when it can be read, else from its cast time.
@@ -52,14 +56,14 @@ function S.StacksFor(E, spellID)
 end
 
 function S.OnCastStart(E, spellID, guid)
-  if not PYRO[spellID] then return end
+  if not isPyro(E, spellID) then return end
   if not E.proc.up then E.NoteBase("pyro", E.CastTime(spellID)) end
   pending[guid or "?"] = S.StacksFor(E, spellID)
 end
 
 function S.OnCast(E, spellID, guid)
-  if BUILD[spellID] then E.Bump("builders") return end
-  if not PYRO[spellID] then return end
+  if isBuilder(E, spellID) then E.Bump("builders") return end
+  if not isPyro(E, spellID) then return end
   local n = pending[guid or "?"]
   pending[guid or "?"] = nil
   if n == nil and E.mode == "aura" then n = E.proc.stacks end

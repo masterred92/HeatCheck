@@ -25,7 +25,7 @@ M.cast(11366, "p3", true)
 check(E.fight.cold == 1 and E.fight.pyros == 3, "Pyro with no stacks: cold")
 M.cast(133); M.cast(2948)
 check(E.fight.builders == 2, "Fireball and Scorch counted as builders")
-M.combatEnd({ { 11366, 3000 }, { 12654, 1000 }, { 133, 1000 } }, 5000)
+M.combatEnd({ { 11366, 3000 }, { 412545, 1000 }, { 133, 1000 } }, 5000)
 check(E.lastFight.groups.pyro == 3000 and E.lastFight.groups.ignite == 1000 and E.lastFight.avg == 1000, "Pyro and Ignite shares, Pyro average")
 -- buff hidden in combat: stacks come from the cast time
 M.hidden(); E.EvaluateMode()
