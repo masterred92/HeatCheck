@@ -1,0 +1,18 @@
+## Interface: 16001
+## Title: Heat Check
+## Notes: Heating Up counter for Fire Mages: flashes HEATING UP! with your stacks, sorts every Pyroblast hot, warm or cold, counts stacks lost to the cap or the clock, then Pyroblast and Ignite share from the game's own damage meter. Blizzard sounds and textures only.
+## Author: Kenny
+## Version: 1.0.0
+## SavedVariables: KennyHeatCheckDB
+## X-License: MIT
+## IconTexture: Interface\AddOns\HeatCheck\media\icon
+## X-Category: Combat
+## X-Website: https://github.com/masterred92/HeatCheck
+
+Libs\KennyShared\Compat.lua
+Libs\KennyShared\Core.lua
+Libs\KennyShared\Hub.lua
+Locales\enUS.lua
+Spec.lua
+Engine.lua
+Frame.lua
