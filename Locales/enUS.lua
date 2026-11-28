@@ -20,6 +20,7 @@ ns.Core.AddLocale("enUS", {
   ["HOT PYRO!"] = true,
   ["Idle fade out of combat"] = true,
   ["Ignite"] = true,
+  ["LOST"] = true,
   ["Learn mode"] = true,
   ["Learn mode has nothing recorded yet."] = true,
   ["Locked"] = true,

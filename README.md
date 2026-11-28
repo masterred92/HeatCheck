@@ -9,7 +9,7 @@ Made for **WoW: Forever** (client 1.60.1, Interface 16001). It only shows for a 
 - Every Pyroblast is sorted by the stacks it used: **hot** (3 stacks, the 1.5 sec Pyro), **warm** (1 or 2) or **cold** (none).
 - **Wasted** stacks: crits that land while you already sit at 3 (capped), and stacks that run out.
 - After combat: Pyroblast's share of your damage and its average hit, plus Ignite's share, read from Blizzard's own damage meter.
-- When the client hides the buff in combat, Heat Check reads the stacks from Pyroblast's cast time instead (every stack is 25% off the normal cast time it learns from your own casts). Gains and wasted stacks are only counted when the buff can be seen.
+- When the client hides the buff in combat, Heat Check reads the stacks from Pyroblast's cast time instead (every stack is 25% off the normal cast time it learns from your own casts). Gains and wasted stacks are only counted when the buff can be seen. When the buff is hidden, the learned normal cast time is scaled by UnitSpellHaste when that stat can be read. In combat the game may hide it, so a haste change mid-fight can be misread until it can be read again.
 
 Damage and healing numbers are never guessed: in combat the game keeps them secret from addons, so they are read from Blizzard's own meter once the fight ends. If a number can't be read, the box says so.
 
@@ -22,7 +22,7 @@ Damage and healing numbers are never guessed: in combat the game keeps them secr
 - Fight and session counts, saved between sessions (`KennyHeatCheckDB`)
 - Finds its own spell IDs: on the first proc it matches the real buff or cast by name and behaviour and saves it, so nothing needs setting up
 - Idle fade, compact strip, click-through when locked, right-click quick menu
-- Blizzard sounds and textures only
+- The box icon is original art made for this addon by Kenny's team. Sounds and the in-game frame textures are Blizzard's.
 
 ## Slash commands
 - `/heat` (or `/heatcheck`): help

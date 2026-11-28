@@ -13,7 +13,7 @@ Heating Up counter for Fire Mages: flashes HEATING UP! with your stacks, sorts e
 - Every Pyroblast is sorted by the stacks it used: **hot** (3 stacks, the 1.5 sec Pyro), **warm** (1 or 2) or **cold** (none).
 - **Wasted** stacks: crits that land while you already sit at 3 (capped), and stacks that run out.
 - After combat: Pyroblast's share of your damage and its average hit, plus Ignite's share, read from Blizzard's own damage meter.
-- When the client hides the buff in combat, Heat Check reads the stacks from Pyroblast's cast time instead (every stack is 25% off the normal cast time it learns from your own casts). Gains and wasted stacks are only counted when the buff can be seen.
+- When the client hides the buff in combat, Heat Check reads the stacks from Pyroblast's cast time instead (every stack is 25% off the normal cast time it learns from your own casts). Gains and wasted stacks are only counted when the buff can be seen. When the buff is hidden, the learned normal cast time is scaled by UnitSpellHaste when that stat can be read. In combat the game may hide it, so a haste change mid-fight can be misread until it can be read again.
 
 Nothing is guessed: damage and healing come from Blizzard's own meter after the fight, because the game keeps them secret during it.
 
@@ -26,7 +26,7 @@ Nothing is guessed: damage and healing come from Blizzard's own meter after the 
 - Fight and session counts that survive a reload
 - Finds its own spell IDs on the first proc (by name and behaviour) and remembers them, nothing to set up
 - Idle fade, compact strip, click-through and a right-click quick menu
-- Blizzard sounds and textures only, no libraries to install
+- The box icon is original art made for this addon by Kenny's team. Sounds and the in-game frame textures are Blizzard's. No libraries to install.
 
 ### Slash commands
 - `/heat` (or `/heatcheck`): help

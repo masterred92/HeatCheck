@@ -7,7 +7,7 @@
 - Capped and expired stacks counted as wasted.
 - Pyroblast and Ignite share and Pyro average after every fight.
 - Best Pyro average of the session, with its own sound.
-- Detection picks itself at login and every pull: the Heating Up buff when the game lets addons read it, else the proc's own cast event or the Pyroblast's cast time or cost; `/heat debug` shows which one is in use.
+- Detection picks itself at login and every pull: the Heating Up buff when the game lets addons read it, else Pyroblast's cast time; `{c} debug` shows which one is in use.
 - Auto-learn: on the first proc the addon matches the real buff or cast by name and behaviour, saves its spell ID and uses it from then on; the built-in IDs stay as fallbacks. `/heat relearn` forgets what it learned.
 - Default box width 280 px; short labels so fight, session and meter lines fit without an ellipsis. The headline uses the addon's accent colour.
 - Fight and session counts, idle fade, compact mode, click-through, right-click menu and learn mode.

@@ -50,7 +50,7 @@ local pending = {} -- castGUID -> stacks the Pyroblast was started with
 -- Stacks a Pyroblast was cast with: from the buff when it can be read, else from its cast time.
 function S.StacksFor(E, spellID)
   if E.mode == "aura" then return E.proc.stacks end
-  local ct, base = E.CastTime(spellID), E.Base("pyro")
+  local ct, base = E.CastTime(spellID), E.ExpectedBase("pyro")
   if not (ct and base and base > 0) then return nil end
   return math.max(0, math.min(3, math.floor((1 - ct / base) / 0.25 + 0.5)))
 end
@@ -75,6 +75,8 @@ function S.OnCast(E, spellID, guid)
     E.Spend(n)
   end
 end
+
+function S.OnCastCancel(_, guid) pending[guid or "?"] = nil end
 
 function S.OnLogin(E) if not E.proc.up then E.NoteBase("pyro", E.CastTime(11366)) end end
 
