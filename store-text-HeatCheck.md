@@ -31,7 +31,7 @@ Nothing is guessed: damage and healing come from Blizzard's own meter after the 
 ### Slash commands
 - `/heat` (or `/heatcheck`): help
 - `/heat test`: 10-second preview of the proc look
-- `/heat lock` / `unlock`, `resetpos`, `scale 0.5-2`, `size <w> <h>`, `show` / `hide`
+- `/heat lock` / `unlock`, `resetpos`, `scale 0.5-2`, `size [w] [h]`, `show` / `hide`
 - `/heat sound every|spend|record|off`, `/heat soundfile theme|<name>`
 - `/heat fade`, `compact`, `clickthrough`, `menu` (right-click the box for the same menu)
 - `/heat meter`: what the damage meter shows for your last fight
